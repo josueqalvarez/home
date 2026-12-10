@@ -6,6 +6,7 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{{ $metaDescription }}">
@@ -241,6 +242,13 @@
             grid-template-rows: 1fr;
         }
     </style>
+
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K2HXLMZS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
 </head>
 <body class="bg-surface text-on-surface font-sans antialiased selection:bg-secondary-container selection:text-on-secondary min-h-screen flex flex-col overflow-x-clip">
     <!-- Navigation Bar -->
