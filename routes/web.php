@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -10,7 +11,7 @@ Route::get('/', function () {
 Route::get('/media/{filename}', function (string $filename) {
     abort_unless($filename === basename($filename), 404);
 
-    $path = storage_path('app/public/' . $filename);
+    $path = storage_path('app/public/'.$filename);
     abort_unless(is_file($path), 404);
 
     return response()->file($path);
@@ -19,6 +20,9 @@ Route::get('/media/{filename}', function (string $filename) {
 Route::get('/servicios', function () {
     return view('servicios');
 })->name('servicios');
+
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/proyectos', function () {
     return view('proyectos');
@@ -45,4 +49,3 @@ Route::post('/contacto', function (Request $request) {
     // Here you can send email, store in database, or trigger a webhook.
     return redirect()->route('contacto')->with('success', '¡Gracias por contactarme! He recibido tu mensaje y te responderé a la brevedad.');
 })->name('contacto.enviar');
-

@@ -23,6 +23,10 @@
                class="{{ $active === 'proyectos' ? 'text-secondary font-semibold border-b-2 border-secondary pb-1' : 'text-on-surface-variant hover:text-primary' }} transition-all duration-300 active:scale-95">
                 Proyectos
             </a>
+            <a href="{{ route('blog.index') }}" 
+               class="{{ $active === 'blog' ? 'text-secondary font-semibold border-b-2 border-secondary pb-1' : 'text-on-surface-variant hover:text-primary' }} transition-all duration-300 active:scale-95">
+                Blog
+            </a>
             <a href="{{ route('sobre-mi') }}" 
                class="{{ $active === 'sobre-mi' ? 'text-secondary font-semibold border-b-2 border-secondary pb-1' : 'text-on-surface-variant hover:text-primary' }} transition-all duration-300 active:scale-95">
                 Sobre mí
@@ -63,6 +67,10 @@
             <a href="{{ route('proyectos') }}" 
                class="{{ $active === 'proyectos' ? 'text-secondary font-semibold bg-surface-container-low px-3 py-2 rounded' : 'text-on-surface-variant hover:text-primary px-3 py-2' }}">
                 Proyectos
+            </a>
+            <a href="{{ route('blog.index') }}" 
+               class="{{ $active === 'blog' ? 'text-secondary font-semibold bg-surface-container-low px-3 py-2 rounded' : 'text-on-surface-variant hover:text-primary px-3 py-2' }}">
+                Blog
             </a>
             <a href="{{ route('sobre-mi') }}" 
                class="{{ $active === 'sobre-mi' ? 'text-secondary font-semibold bg-surface-container-low px-3 py-2 rounded' : 'text-on-surface-variant hover:text-primary px-3 py-2' }}">

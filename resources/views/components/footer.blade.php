@@ -22,6 +22,9 @@
             <a href="{{ route('proyectos') }}" class="text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md {{ $active === 'proyectos' ? 'text-secondary font-medium' : '' }}">
                 Proyectos
             </a>
+            <a href="{{ route('blog.index') }}" class="text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md {{ $active === 'blog' ? 'text-secondary font-medium' : '' }}">
+                Blog
+            </a>
             <a href="{{ route('sobre-mi') }}" class="text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md {{ $active === 'sobre-mi' ? 'text-secondary font-medium' : '' }}">
                 Sobre mí
             </a>
