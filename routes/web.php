@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BlogController;
+use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -49,3 +50,23 @@ Route::post('/contacto', function (Request $request) {
     // Here you can send email, store in database, or trigger a webhook.
     return redirect()->route('contacto')->with('success', '¡Gracias por contactarme! He recibido tu mensaje y te responderé a la brevedad.');
 })->name('contacto.enviar');
+
+Route::get('/sitemap.xml', function () {
+    $urls = collect([
+        route('inicio'),
+        route('servicios'),
+        route('blog.index'),
+        route('proyectos'),
+        route('sobre-mi'),
+        route('contacto'),
+    ])->merge(
+        Article::query()
+            ->where('published', true)
+            ->get(['slug'])
+            ->map(fn (Article $article): string => route('blog.show', ['slug' => $article->slug]))
+    );
+
+    return response()
+        ->view('sitemap', ['urls' => $urls])
+        ->header('Content-Type', 'application/xml');
+})->name('sitemap');
