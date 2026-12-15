@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Article;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -14,7 +14,8 @@ class BlogController extends Controller
 
         return view('blog.index', [
             'articles' => $articles,
-            'featured' => $articles->firstWhere('featured', true) ?? $articles->first(),
+            'featured' => $articles->firstWhere('featured', true)
+                ?? $articles->first(),
             'categories' => config('blog.categories'),
         ]);
     }
@@ -37,14 +38,19 @@ class BlogController extends Controller
      */
     private function articles(): Collection
     {
-        return collect(config('blog.articles'))->map(function (array $article, string $slug): array {
-            $date = Carbon::parse($article['date'])->locale('es');
+        return Article::query()
+            ->where('published', true)
+            ->orderByDesc('date')
+            ->get()
+            ->keyBy('slug')
+            ->map(function (Article $article): array {
+                $date = Carbon::parse($article->date)->locale('es');
 
-            return $article + [
-                'slug' => $slug,
-                'date_iso' => $date->toDateString(),
-                'date_label' => $date->translatedFormat('d M Y'),
-            ];
-        });
+                return [
+                    ...$article->toArray(),
+                    'date_iso' => $date->toDateString(),
+                    'date_label' => $date->translatedFormat('d M Y'),
+                ];
+            });
     }
 }

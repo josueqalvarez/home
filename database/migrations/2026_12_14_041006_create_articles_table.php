@@ -15,14 +15,18 @@ return new class extends Migration
             // Información principal
             $table->string('title');
             $table->string('slug')->unique();
-            $table->string('excerpt', 500)->nullable();
-            $table->longText('content');
+            $table->string('category');
+            $table->text('excerpt');
+            $table->text('description');
 
-            // Información adicional
+            // Información del artículo
+            $table->date('date');
+            $table->unsignedInteger('read_time');
+            $table->boolean('featured')->default(false);
+            $table->jsonb('sections');
+
+            // Imagen y publicación
             $table->string('image')->nullable();
-            $table->string('category')->nullable();
-
-            // Publicación
             $table->boolean('published')->default(false);
             $table->timestamp('published_at')->nullable();
 
