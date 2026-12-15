@@ -51,13 +51,15 @@ class BlogTest extends TestCase
         $publishedArticle = $this->createArticle(['slug' => 'articulo-publicado']);
         $this->createArticle(['slug' => 'articulo-borrador', 'published' => false]);
 
-        $response = $this->get(route('sitemap'));
+        config(['app.url' => 'http://example.test']);
+
+        $response = $this->get('http://example.test/sitemap.xml');
 
         $response->assertOk()
             ->assertHeader('Content-Type', 'application/xml')
-            ->assertSee(route('inicio'), false)
-            ->assertSee(route('blog.show', ['slug' => $publishedArticle->slug]), false)
-            ->assertDontSee(route('blog.show', ['slug' => 'articulo-borrador']), false);
+            ->assertSee('https://example.test/', false)
+            ->assertSee('https://example.test/blog/'.$publishedArticle->slug, false)
+            ->assertDontSee('https://example.test/blog/articulo-borrador', false);
     }
 
     private function createArticle(array $attributes = []): Article

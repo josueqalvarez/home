@@ -52,19 +52,21 @@ Route::post('/contacto', function (Request $request) {
 })->name('contacto.enviar');
 
 Route::get('/sitemap.xml', function () {
+    $sitemapOrigin = preg_replace('/^http:/i', 'https:', rtrim((string) config('app.url'), '/'));
+
     $urls = collect([
-        route('inicio'),
-        route('servicios'),
-        route('blog.index'),
-        route('proyectos'),
-        route('sobre-mi'),
-        route('contacto'),
+        route('inicio', [], false),
+        route('servicios', [], false),
+        route('blog.index', [], false),
+        route('proyectos', [], false),
+        route('sobre-mi', [], false),
+        route('contacto', [], false),
     ])->merge(
         Article::query()
             ->where('published', true)
             ->get(['slug'])
-            ->map(fn (Article $article): string => route('blog.show', ['slug' => $article->slug]))
-    );
+            ->map(fn (Article $article): string => route('blog.show', ['slug' => $article->slug], false))
+    )->map(fn (string $path): string => $sitemapOrigin.'/'.ltrim($path, '/'));
 
     return response()
         ->view('sitemap', ['urls' => $urls])
