@@ -1,4 +1,5 @@
-<x-layout title="Sobre mí | TechFreelancer" active="sobre-mi">
+<x-layout title="Sobre mí | TechFreelancer" active="sobre-mi"
+    metaDescription="Soy Josue Q Alvarez, desarrollador con más de 4 años de experiencia en tecnología. Conoce mi forma de trabajar y cómo automatizo procesos de negocio.">
     <!-- Hero Section -->
     <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 mb-section-gap">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
@@ -28,16 +29,12 @@
             <div class="md:col-span-5 lg:col-span-5 lg:col-start-8 mt-12 md:mt-0 relative reveal reveal-delay-200">
                 <div class="absolute inset-0 bg-tech-grid opacity-50 -z-10 md:translate-x-4 translate-y-4 rounded-lg"></div>
                 <div class="relative w-full bg-surface-container-lowest border border-outline-variant/20 rounded-lg p-2 ambient-glow tech-node">
-                    @php
-                        $aboutImagePath = storage_path('app/public/sobre mi.png');
-                        $aboutImage = file_exists($aboutImagePath)
-                            ? 'data:image/png;base64,' . base64_encode(file_get_contents($aboutImagePath))
-                            : '';
-                    @endphp
-                    <img loading="lazy"
+                    <img fetchpriority="high"
                          decoding="async"
+                         width="900"
+                         height="1200"
                          class="w-full h-auto aspect-3/4 object-cover rounded shadow-sm"
-                         src="{{ $aboutImage }}"
+                         src="{{ asset('images/sobre-mi.webp') }}"
                          alt="Foto de perfil profesional"/>
                 </div>
             </div>

@@ -1,4 +1,5 @@
-<x-layout title="Servicios | TechFreelancer" active="servicios">
+<x-layout title="Servicios | TechFreelancer" active="servicios"
+    metaDescription="Desarrollo de sitios web, landing pages y automatización de procesos para negocios. Soluciones rápidas, optimizadas y pensadas para convertir visitantes en clientes.">
     <!-- Hero Section -->
     <section
         class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap tech-grid relative border-b border-outline-variant/10">

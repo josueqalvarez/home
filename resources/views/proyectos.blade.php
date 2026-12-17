@@ -1,4 +1,5 @@
-<x-layout title="Proyectos | TechFreelancer" active="proyectos">
+<x-layout title="Proyectos | TechFreelancer" active="proyectos"
+    metaDescription="Portafolio de aplicaciones, automatizaciones y sitios web desarrollados por Josue Q Alvarez: soluciones con interfaces claras y código robusto para problemas reales.">
     <div class="relative min-h-screen">
         <div class="absolute inset-0 technical-bg z-[-1] opacity-50 pointer-events-none"></div>
 

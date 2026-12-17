@@ -1,4 +1,5 @@
-<x-layout title="Contacto | TechFreelancer" active="contacto">
+<x-layout title="Contacto | TechFreelancer" active="contacto"
+    metaDescription="Cuéntame qué necesita tu negocio: sitio web, automatización o consultoría tecnológica. Escríbeme por el formulario o WhatsApp y analizamos tu proyecto juntos.">
     <div class="tech-grid min-h-[80vh] py-16">
         <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">

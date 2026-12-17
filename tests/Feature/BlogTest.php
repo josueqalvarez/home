@@ -62,6 +62,40 @@ class BlogTest extends TestCase
             ->assertDontSee('https://example.test/blog/articulo-borrador', false);
     }
 
+    public function test_sitemap_includes_lastmod_for_articles(): void
+    {
+        $article = $this->createArticle();
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertSee('<lastmod>'.$article->updated_at->toAtomString().'</lastmod>', false);
+    }
+
+    public function test_home_links_to_latest_published_articles(): void
+    {
+        $article = $this->createArticle();
+        $this->createArticle(['slug' => 'articulo-borrador', 'title' => 'Borrador oculto', 'published' => false]);
+
+        $this->get(route('inicio'))
+            ->assertOk()
+            ->assertSee('Últimos artículos')
+            ->assertSee(route('blog.show', $article->slug), false)
+            ->assertDontSee('Borrador oculto');
+    }
+
+    public function test_pages_declare_https_canonical_without_trailing_slash(): void
+    {
+        $this->createArticle();
+        config(['app.url' => 'http://example.test']);
+
+        $this->get('http://example.test/blog/')
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="https://example.test/blog">', false);
+
+        $this->get('http://example.test/')
+            ->assertSee('<link rel="canonical" href="https://example.test/">', false);
+    }
+
     private function createArticle(array $attributes = []): Article
     {
         return Article::create(array_merge([

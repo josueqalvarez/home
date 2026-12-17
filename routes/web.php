@@ -6,7 +6,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('inicio');
+    $latestArticles = Article::query()
+        ->where('published', true)
+        ->orderByDesc('date')
+        ->take(3)
+        ->get(['title', 'slug', 'category', 'excerpt', 'date', 'read_time']);
+
+    return view('inicio', ['latestArticles' => $latestArticles]);
 })->name('inicio');
 
 Route::get('/media/{filename}', function (string $filename) {
@@ -54,19 +60,28 @@ Route::post('/contacto', function (Request $request) {
 Route::get('/sitemap.xml', function () {
     $sitemapOrigin = preg_replace('/^http:/i', 'https:', rtrim((string) config('app.url'), '/'));
 
+    $articles = Article::query()
+        ->where('published', true)
+        ->get(['slug', 'updated_at']);
+
+    $latestArticleUpdate = $articles->max('updated_at');
+
+    // Static pages have no reliable modification date, so they omit lastmod;
+    // the home and blog index change whenever an article is published or edited.
     $urls = collect([
-        route('inicio', [], false),
-        route('servicios', [], false),
-        route('blog.index', [], false),
-        route('proyectos', [], false),
-        route('sobre-mi', [], false),
-        route('contacto', [], false),
-    ])->merge(
-        Article::query()
-            ->where('published', true)
-            ->get(['slug'])
-            ->map(fn (Article $article): string => route('blog.show', ['slug' => $article->slug], false))
-    )->map(fn (string $path): string => $sitemapOrigin.'/'.ltrim($path, '/'));
+        route('inicio', [], false) => $latestArticleUpdate,
+        route('servicios', [], false) => null,
+        route('blog.index', [], false) => $latestArticleUpdate,
+        route('proyectos', [], false) => null,
+        route('sobre-mi', [], false) => null,
+        route('contacto', [], false) => null,
+    ])->union(
+        $articles->mapWithKeys(fn (Article $article): array => [
+            route('blog.show', ['slug' => $article->slug], false) => $article->updated_at,
+        ])
+    )->mapWithKeys(fn ($lastModified, string $path): array => [
+        $sitemapOrigin.'/'.ltrim($path, '/') => $lastModified,
+    ]);
 
     return response()
         ->view('sitemap', ['urls' => $urls])

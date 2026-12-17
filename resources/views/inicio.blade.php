@@ -69,13 +69,8 @@
 
             <div class="md:col-span-5 relative h-full  mt-12 md:mt-0 reveal reveal-delay-200">
                 <div class="absolute inset-0  border-outline-variant/20 rounded-lg ambient-glow overflow-hidden">
-                    @php
-                        $profileImagePath = storage_path('app/public/Josueqalvarez.png');
-                        $profileImage = file_exists($profileImagePath)
-                            ? 'data:image/png;base64,' . base64_encode(file_get_contents($profileImagePath))
-                            : '';
-                    @endphp
-                    <img loading="lazy" decoding="async" src="{{ $profileImage }}" alt="Josue Quichca"
+                    <img fetchpriority="high" decoding="async" src="{{ asset('images/josueqalvarez.webp') }}"
+                        width="900" height="1350" alt="Josue Quichca"
                         class="lazy-img object-cover opacity-100">
                 </div>
             </div>
@@ -202,6 +197,48 @@
             </div>
         </div>
     </section>
+
+    @if ($latestArticles->isNotEmpty())
+        <!-- ÚLTIMOS ARTÍCULOS DEL BLOG -->
+        <section class="bg-surface py-section-gap border-t border-outline-variant/10" aria-labelledby="ultimos-articulos">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 reveal">
+                    <div>
+                        <x-badge text="Blog" class="mb-4" />
+                        <h2 id="ultimos-articulos" class="font-headline-md text-headline-md text-primary max-sm:text-center">Últimos artículos</h2>
+                    </div>
+                    <div class="mt-4 md:mt-0 max-sm:text-center">
+                        <a href="{{ route('blog.index') }}"
+                            class="inline-flex items-center text-secondary font-medium hover:underline">
+                            Ver todos los artículos <span
+                                class="material-symbols-outlined ml-1 text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+                    @foreach ($latestArticles as $article)
+                        <article class="group relative bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 rounded-lg p-8 flex flex-col justify-between gap-6 transition-all duration-300 hover:shadow-[0_18px_40px_-18px_rgba(99,216,239,0.28)] reveal">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-label-caps text-label-caps text-secondary">{{ $article->category }}</span>
+                                    <span class="font-label-caps text-label-caps text-on-surface-variant">{{ $article->read_time }} min de lectura</span>
+                                </div>
+                                <h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors duration-200">{{ $article->title }}</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant line-clamp-3">{{ $article->excerpt }}</p>
+                            </div>
+                            <div class="pt-4 flex items-center justify-between border-t border-outline-variant/10">
+                                <time class="font-code-sm text-code-sm text-on-surface-variant" datetime="{{ $article->date->toDateString() }}">{{ $article->date->locale('es')->translatedFormat('d M Y') }}</time>
+                                <a href="{{ route('blog.show', $article->slug) }}" class="inline-flex items-center gap-1.5 font-label-caps text-label-caps text-secondary after:absolute after:inset-0">
+                                    Leer artículo <span aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     <!-- CTA BANNER -->
     <x-cta-banner />

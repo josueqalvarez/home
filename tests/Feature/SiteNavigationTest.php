@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SiteNavigationTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_inicio_page_loads_successfully(): void
     {
         $response = $this->get('/');
